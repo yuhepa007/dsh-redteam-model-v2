@@ -91,7 +91,7 @@
 
 ```sh
 # 从 GitHub 安装（发布到 GitHub 后）：
-dsh plugin --profile web add github:<你的用户名>/dsh-redteam-model
+dsh plugin --profile web add github:yuhepa007/dsh-redteam-model
 # 或从 release 的 tgz 安装：
 dsh plugin --profile web add file:<release tgz 路径>
 
