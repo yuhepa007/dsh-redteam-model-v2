@@ -1,4 +1,4 @@
-# dsh-redteam-model
+# dsh-redteam-model-v2-v2
 
 > **本仓库为社区二开维护 fork**（基于上游 [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) @ 1.1.2，上游已断更）。上游原文保留，下方为 fork 维护记录。
 >
@@ -7,10 +7,10 @@
 > - **1.2.1** — 移除 10 个预设中冗余的 `@deepseek-ai/dsh-tool-subagent-control/list-agents` 子路径引用（该子路径入口在 dsh 0.2.2-rc.5 的 exports 中不存在，导致全部预设「加载失败」；根入口已内置等价注册）。
 > - **1.3.3** — 修复单包模式内嵌行加载：`file:` 相对路径在宿主 bundle patch 行中按 `/` 解析（宿主日志 17 行 `ERR_MODULE_NOT_FOUND`），最终方案为**包名引用 + profile 符号链接**——patch 行恢复 `@dsh-external/<名>` 包名，安装后在 profile `node_modules/@dsh-external/` 建 17 个指向主包 `plugins/` 的符号链接（与原 17 包架构等价，解析稳定）。
 > - **1.3.2** — 管理界面不再列出 17 个内嵌运行时组件（它们随主包自动就绪、无单独安装项）；概览统计把它们计入「已装」（17/17）。
-> - **1.3.1** — 尝试 `file:node_modules/@dsh-external/dsh-redteam-model/plugins/<名>` 相对路径加载（1.3.0 的 `file:./plugins/<名>` 同样失败）——路径方案被 1.3.3 的包名引用方案取代。
+> - **1.3.1** — 尝试 `file:node_modules/@dsh-external/dsh-redteam-model-v2/plugins/<名>` 相对路径加载（1.3.0 的 `file:./plugins/<名>` 同样失败）——路径方案被 1.3.3 的包名引用方案取代。
 > - **1.3.0** — **单包模式（bundle-only）**：17 个运行时子插件不再作为独立包安装进 profile，而是内嵌于主包 `plugins/` 树，由主包 patch 行以 `file:./plugins/<名>` 相对路径加载——管理界面从 ~28 条精简为 **1 条**（主包 bundle），预设平面内嵌的 scanner-tools / semgrep-audit 引用也改写为指向主包 `plugins/` 树；同机重装/升级不再有 17 个子插件依赖行与孤儿符号链接。
 > - **安装后必须重启宿主进程**（`dsh web`）一次，预设才会重新注册激活。
-> - 安装：`dsh plugin --profile web add file:<本仓库 release 的 tgz>`（或 `add github:<用户名>/dsh-redteam-model`）→ 跑 `node scripts/maintenance.mjs`（建符号链接+部署模式）→ 重启宿主。
+> - 安装：`dsh plugin --profile web add file:<本仓库 release 的 tgz>`（或 `add github:yuhepa007/dsh-redteam-model-v2`）→ 跑 `node scripts/maintenance.mjs`（建符号链接+部署模式）→ 重启宿主。
 
 > 空了，闲聊。一个老安全人员的关注点：AI环境下，知识点很多知识面也很广，如果一味的给AI投递knowledge，你问它它能答得出来，但是你让它去完成一个任务而没有去给它规定这个任务如何去完成如何高效的去完成如何才能命中你需要的点，尽管它掌握着大量的知识但没有这个"workflow"去引导去把控，那么也许能得到你想要的结果，但是往往非常的浪费token，甚至有时候没有对某些方面的栅栏，它可能陷入死胡同，这就是为什么我们要去不断的设计完善workflow，把自身的经验写成skill或者agent，这样它才能按照workflow去完成任务+从旁的辅助，从而能高效的完成工作。
 >
@@ -91,7 +91,7 @@
 
 ```sh
 # 从 GitHub 安装（发布到 GitHub 后）：
-dsh plugin --profile web add github:yuhepa007/dsh-redteam-model
+dsh plugin --profile web add github:yuhepa007/dsh-redteam-model-v2
 # 或从 release 的 tgz 安装：
 dsh plugin --profile web add file:<release tgz 路径>
 
@@ -114,10 +114,10 @@ pkill -f "dsh.*web"   # 或直接 kill 宿主管理进程
 
 ### 方式二：源码一键部署 CLI
 
-获取源码任选其一：`git clone https://github.com/SeaOf0/dsh-redteam-model.git`，或仓库页 Code → Download ZIP 解压。
+获取源码任选其一：`git clone https://github.com/yuhepa007/dsh-redteam-model-v2.git`，或仓库页 Code → Download ZIP 解压。
 
 ```bash
-cd dsh-redteam-model/deploy
+cd dsh-redteam-model-v2/deploy
 node deploy.mjs            # 安装：预设链接 + 插件挂载 + 依赖安装（幂等可重跑）
 node deploy.mjs --check    # 离线校验：十预设挂载 + 插件真实 loader 路径 + bundle 声明
 node deploy.mjs --start    # 后台启动 dsh web → http://127.0.0.1:3080
@@ -211,9 +211,6 @@ dsh-redteam-model/
 |:---:|
 | ![AttackAtlas](功能展示/b.png) |
 
-## 发现问题
-
-使用中遇到 bug、误报/漏报、文档与行为不符，请到 [Issues](https://github.com/SeaOf0/dsh-redteam-model/issues) 提交，附：模式名、复现步骤、期望与实际行为、相关日志片段（gate-log/enforce-log/会话输出）。
 
 ## 贡献者
 
