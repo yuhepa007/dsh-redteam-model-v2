@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "modes": {
+    "asset-mapping": "sha256:931299ea9dcf9ebad8a0a224324687685403668b16e4383be32816f2c5864012",
+    "attack-defense": "sha256:015889c046354ff92c3ce49199970da93b0cf07c80c96d0bf0daa38c3ec145ca",
+    "av-evasion": "sha256:37755b6429e5a80ae85410467475b9138582fc533ec1e8a9d9bdc8faac9a2480",
+    "binary-analysis": "sha256:46446be82d6fd220420ba00a3a4c87081f3a6c3b33c0c4053cb5687dd4d6de99",
+    "cloud-security": "sha256:8df03849f3ea49444ea388451900c1f219873fdf1765733986a395b3c1784c6d",
+    "code-audit": "sha256:a79045c54edef64613c9ec230ca644ed0b38aeb712e7d2d25d0c2596821a275f",
+    "ctf-solver": "sha256:dcc84d9c9537d3b0ea8ef43f67d69164e9f687a71e87ce723a3c80c79a1643a2",
+    "incident-response": "sha256:00b7aeaeae4a8489a61fe0995110e6c7d3cedd1f9cb0f03746a66097d6d4eae8",
+    "pentest": "sha256:358ed4a0bfdfa6953abe5975606c295feff7294618f944252ac813d31fd81c31",
+    "redteam": "sha256:15cb64ef7b5a4d04128040b03eb3a1145bddd36d8220b5d11ef51f5855a81511"
+  }
+}
