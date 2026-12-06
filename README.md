@@ -1,4 +1,4 @@
-# dsh-redteam-model-v2-v2
+# dsh-redteam-model-v2
 
 > **本仓库为社区二开维护 fork**（基于上游 [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) @ 1.1.2，上游已断更）。上游原文保留，下方为 fork 维护记录。
 >
