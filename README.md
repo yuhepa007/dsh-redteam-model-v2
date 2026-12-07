@@ -1,5 +1,26 @@
 # dsh-redteam-model-v2
 
+### 仓库地址
+<https://github.com/yuhepa007/dsh-redteam-model-v2>
+
+### 收录声明（必须）
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+### 一句话价值
+为 DSH 装上十个 redteam 安全研究工作模式与十七个运行时插件：门禁结构校验、逐轮治理信封、攻击面图谱、扫描器工具阶梯、webshell 管理台——一套自包含、可离线部署的安全研究 workflow 载体。
+
+### 能力分类
+工具与能力
+
+### 安装命令
+dsh plugin --profile web add github:yuhepa007/dsh-redteam-model-v2
+
+### 兼容与运行要求
+DSH web 宿主；Node.js >= 22；安装后需重启宿主一次激活预设
+
+### 许可证
+MIT
+
 > **本仓库为社区二开维护 fork**（基于上游 [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) @ 1.1.2，上游已断更）。上游原文保留，下方为 fork 维护记录。
 >
 > **Fork 维护记录**
