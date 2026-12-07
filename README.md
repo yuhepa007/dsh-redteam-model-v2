@@ -3,17 +3,9 @@
 > **本仓库为社区二开维护 fork**（基于上游 [SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model) @ 1.1.2，上游已断更）。上游原文保留，下方为 fork 维护记录。
 >
 > **Fork 维护记录**
-> - **1.2.0** — 修复与 `dsh-purge-community` 的预设目录冲突：外来目录不再被静默跳过（改为明确提示），单模式部署失败不再中断其余模式（聚合报错）；十模式全部可部署；适配 dsh 0.2 运行时（webRuntime 兼容层、`@dsh-external` 行 file: 化）。
-> - **1.2.1** — 移除 10 个预设中冗余的 `@deepseek-ai/dsh-tool-subagent-control/list-agents` 子路径引用（该子路径入口在 dsh 0.2.2-rc.5 的 exports 中不存在，导致全部预设「加载失败」；根入口已内置等价注册）。
 > - **2.0.1** — 首个 2.x：注意项状态同步修复（bundle-internal 计入正常态，消除「需要关注/运行时插件 17」误报）；含 1.3.5 启动自动修复链接。版本号方案自此变更（升号需维护者确认）。
-> - **1.3.5** — 17 个内嵌组件的 profile 链接改为宿主启动时自动创建（healEmbeddedLinks，装完重启即生效，桌面端无需手动跑脚本）；Windows junction + 绝对路径目标。
-> - **1.3.4** — Windows/桌面端修复：收尾脚本在 win32 用 junction（免管理员）建 17 个内嵌组件链接，支持 `DSH_PROFILE` 环境变量（桌面端 profile=`desktop`）。tgz 安装后**必须**跑 `node scripts/maintenance.mjs`，否则 `@dsh-external/<名>` 包名无解析目标，全部插件激活失败。
-> - **1.3.3** — 修复单包模式内嵌行加载：`file:` 相对路径在宿主 bundle patch 行中按 `/` 解析（宿主日志 17 行 `ERR_MODULE_NOT_FOUND`），最终方案为**包名引用 + profile 符号链接**——patch 行恢复 `@dsh-external/<名>` 包名，安装后在 profile `node_modules/@dsh-external/` 建 17 个指向主包 `plugins/` 的符号链接（与原 17 包架构等价，解析稳定）。
-> - **1.3.2** — 管理界面不再列出 17 个内嵌运行时组件（它们随主包自动就绪、无单独安装项）；概览统计把它们计入「已装」（17/17）。
-> - **1.3.1** — 尝试 `file:node_modules/@dsh-external/dsh-redteam-model-v2/plugins/<名>` 相对路径加载（1.3.0 的 `file:./plugins/<名>` 同样失败）——路径方案被 1.3.3 的包名引用方案取代。
-> - **1.3.0** — **单包模式（bundle-only）**：17 个运行时子插件不再作为独立包安装进 profile，而是内嵌于主包 `plugins/` 树，由主包 patch 行以 `file:./plugins/<名>` 相对路径加载——管理界面从 ~28 条精简为 **1 条**（主包 bundle），预设平面内嵌的 scanner-tools / semgrep-audit 引用也改写为指向主包 `plugins/` 树；同机重装/升级不再有 17 个子插件依赖行与孤儿符号链接。
 > - **安装后必须重启宿主进程**（`dsh web`）一次，预设才会重新注册激活。
-> - 安装：`dsh plugin --profile web add file:<本仓库 release 的 tgz>`（或 `add github:yuhepa007/dsh-redteam-model-v2`）→ 跑 `node scripts/maintenance.mjs`（建符号链接+部署模式）→ 重启宿主。
+> - 安装：`dsh plugin --profile web add file:<本仓库 release 的 tgz>`（或 `add github:yuhepa007/dsh-redteam-model-v2`）→ 重启宿主。2.0.1 起 17 个内嵌组件的 profile 链接由宿主启动时自动创建（Windows 用 junction，免管理员）；`node scripts/maintenance.mjs` 仅作手动备选。
 
 > 空了，闲聊。一个老安全人员的关注点：AI环境下，知识点很多知识面也很广，如果一味的给AI投递knowledge，你问它它能答得出来，但是你让它去完成一个任务而没有去给它规定这个任务如何去完成如何高效的去完成如何才能命中你需要的点，尽管它掌握着大量的知识但没有这个"workflow"去引导去把控，那么也许能得到你想要的结果，但是往往非常的浪费token，甚至有时候没有对某些方面的栅栏，它可能陷入死胡同，这就是为什么我们要去不断的设计完善workflow，把自身的经验写成skill或者agent，这样它才能按照workflow去完成任务+从旁的辅助，从而能高效的完成工作。
 >
@@ -88,7 +80,7 @@
 
 ### 方式一：GitHub / tgz 安装（推荐）
 
-> **Fork 说明（v1.3.0+ 单包模式）**：17 个运行时子插件内嵌于主包 `plugins/` 树，
+> **Fork 说明（单包模式）**：17 个运行时子插件内嵌于主包 `plugins/` 树，
 > 安装主包即全部自动就绪，管理界面只有 1 条主包 + 10 个模式声明行。
 > 安装后需要两步收尾（符号链接 + 模式部署），见下方流程。
 
