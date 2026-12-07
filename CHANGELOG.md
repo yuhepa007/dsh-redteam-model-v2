@@ -1,3 +1,8 @@
+## 1.3.4
+
+- Windows/桌面端安装修复：`scripts/maintenance.mjs` 在 win32 用 junction（免管理员权限，符号链接需提权）创建 17 个内嵌组件链接；支持 `DSH_PROFILE` 环境变量与 argv profile 参数（桌面端 profile 名为 `desktop`）。
+- 背景：tgz 安装后若不跑收尾脚本，patch 行的 `@dsh-external/<名>` 包名在 profile 中无解析目标 → 全部插件激活失败（Windows 桌面端用户实测）。
+
 # Changelog
 
 ## 1.3.3 — 2026-12-05

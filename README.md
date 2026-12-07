@@ -5,6 +5,7 @@
 > **Fork 维护记录**
 > - **1.2.0** — 修复与 `dsh-purge-community` 的预设目录冲突：外来目录不再被静默跳过（改为明确提示），单模式部署失败不再中断其余模式（聚合报错）；十模式全部可部署；适配 dsh 0.2 运行时（webRuntime 兼容层、`@dsh-external` 行 file: 化）。
 > - **1.2.1** — 移除 10 个预设中冗余的 `@deepseek-ai/dsh-tool-subagent-control/list-agents` 子路径引用（该子路径入口在 dsh 0.2.2-rc.5 的 exports 中不存在，导致全部预设「加载失败」；根入口已内置等价注册）。
+> - **1.3.4** — Windows/桌面端修复：收尾脚本在 win32 用 junction（免管理员）建 17 个内嵌组件链接，支持 `DSH_PROFILE` 环境变量（桌面端 profile=`desktop`）。tgz 安装后**必须**跑 `node scripts/maintenance.mjs`，否则 `@dsh-external/<名>` 包名无解析目标，全部插件激活失败。
 > - **1.3.3** — 修复单包模式内嵌行加载：`file:` 相对路径在宿主 bundle patch 行中按 `/` 解析（宿主日志 17 行 `ERR_MODULE_NOT_FOUND`），最终方案为**包名引用 + profile 符号链接**——patch 行恢复 `@dsh-external/<名>` 包名，安装后在 profile `node_modules/@dsh-external/` 建 17 个指向主包 `plugins/` 的符号链接（与原 17 包架构等价，解析稳定）。
 > - **1.3.2** — 管理界面不再列出 17 个内嵌运行时组件（它们随主包自动就绪、无单独安装项）；概览统计把它们计入「已装」（17/17）。
 > - **1.3.1** — 尝试 `file:node_modules/@dsh-external/dsh-redteam-model-v2/plugins/<名>` 相对路径加载（1.3.0 的 `file:./plugins/<名>` 同样失败）——路径方案被 1.3.3 的包名引用方案取代。

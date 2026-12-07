@@ -11,7 +11,8 @@ import { join } from 'node:path'
 import { homedir } from 'node:os'
 import { installOne, deployModes, scanPlugins, scanModes } from '../lib/index.js'
 
-const profile = process.argv[2] ?? 'web'
+// DSH desktop profile is 'desktop', DSH web is 'web'
+const profile = process.argv[2] ?? (process.env.DSH_PROFILE ?? 'web')
 const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh')
 const collectionPkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const bundleOnly = collectionPkg.dsh?.bundle?.bundleOnly === true
@@ -45,7 +46,10 @@ if (bundleOnly) {
         continue
       }
     } catch { /* no link yet */ }
-    try { symlinkSync(`dsh-redteam-model/plugins/${name}`, link, 'dir') } catch (error) {
+    // Windows: junctions work without elevation (symlinks need admin);
+    // Node resolves junctions transparently for require/import.
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir'
+    try { symlinkSync(`dsh-redteam-model/plugins/${name}`, link, linkType) } catch (error) {
       if (error.code !== 'EEXIST') throw error
     }
     linked++
