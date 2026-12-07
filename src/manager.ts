@@ -476,6 +476,54 @@ export function healPresetPlanePlugins(root = locateRoot()): string | null {
   return `restored preset-plane dependencies: ${restored.join(', ')}`
 }
 
+/**
+ * Ensure the 17 embedded sub-plugins resolve under their @dsh-external/<name>
+ * package names in the ACTIVE profile.
+ *
+ * Bundle-only mode registers them through package-name rows in the collection
+ * patch, but they live inside the collection package's own plugins/ tree —
+ * pnpm installs only the collection package, so nothing else creates those
+ * names in the profile's node_modules. Without these links every row fails
+ * to import (ERR_MODULE_NOT_FOUND) and every preset referencing one fails to
+ * mount. Creating them at boot removes the manual post-install step that
+ * desktop users kept tripping over (Windows needs junctions; plain
+ * symlinks require elevation there).
+ * @param root - collection root the plugin names are read from.
+ * @returns a note when links were created, else null.
+ */
+export function healEmbeddedLinks(root = locateRoot()): string | null {
+  if (!bundleOnlyEnabled(root)) return null
+  const names = scanPlugins(root).map(plugin => plugin.name)
+  if (names.length === 0) return null
+  const extDir = path.join(profileWebDir(), 'node_modules', '@dsh-external')
+  const collectionPlugins = path.join(extDir, 'dsh-redteam-model', 'plugins')
+  if (!existsSync(collectionPlugins)) return null
+  mkdirSync(extDir, { recursive: true })
+  const linkType = process.platform === 'win32' ? 'junction' : 'dir'
+  const created: string[] = []
+  for (const name of names) {
+    const target = path.join(collectionPlugins, name)
+    const link = path.join(extDir, name)
+    if (existsSync(target) === false) continue
+    try {
+      const current = lstatSync(link)
+      // Node exposes Windows junctions as symbolic links; the stored
+      // target is compared verbatim either way.
+      if (current.isSymbolicLink() && readlinkSync(link) === target) continue
+      unlinkSync(link)
+    } catch {
+      /* no link yet */
+    }
+    try {
+      symlinkSync(target, link, linkType)
+      created.push(name)
+    } catch {
+      /* a concurrent boot or pnpm already owns the name */
+    }
+  }
+  return created.length === 0 ? null : `embedded profile links created: ${created.join(', ')}`
+}
+
 function readInstalledVersion(plugin: PluginDescriptor): string | undefined {
   const file = path.join(profileWebDir(), 'node_modules', '@dsh-external', plugin.name, 'package.json')
   if (!existsSync(file)) return undefined

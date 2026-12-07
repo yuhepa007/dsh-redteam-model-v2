@@ -41,7 +41,7 @@ if (bundleOnly) {
     const link = join(extDir, name)
     if (!existsSync(target)) { console.log(`LINK SKIP ${name}: target missing`); continue }
     try {
-      if (lstatSync(link).isSymbolicLink() && readlinkSync(link) === `dsh-redteam-model/plugins/${name}`) {
+      if (lstatSync(link).isSymbolicLink() && readlinkSync(link) === target) {
         linked++
         continue
       }
@@ -49,7 +49,7 @@ if (bundleOnly) {
     // Windows: junctions work without elevation (symlinks need admin);
     // Node resolves junctions transparently for require/import.
     const linkType = process.platform === 'win32' ? 'junction' : 'dir'
-    try { symlinkSync(`dsh-redteam-model/plugins/${name}`, link, linkType) } catch (error) {
+    try { symlinkSync(target, link, linkType) } catch (error) {
       if (error.code !== 'EEXIST') throw error
     }
     linked++

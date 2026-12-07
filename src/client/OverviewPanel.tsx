@@ -19,7 +19,7 @@ export function OverviewPanel({
   onNavigate: (page: DetailPage) => void
 }) {
   const modeAttention = status.modes.filter(mode => !mode.ready).length
-  const pluginAttention = status.plugins.filter(plugin => plugin.installState !== 'installed').length
+  const pluginAttention = status.plugins.filter(plugin => plugin.installState !== 'installed' && plugin.installState !== 'bundle-internal').length
   const operationWarnings = status.operations.filter(operation => operation.state === 'failed' || operation.state === 'warned').length
   const profileError = status.summary.profileError !== undefined && status.summary.profileError !== ''
   const overall = profileError

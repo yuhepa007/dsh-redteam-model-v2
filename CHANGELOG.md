@@ -1,3 +1,14 @@
+## 2.0.1
+
+- 首个 2.x 版本（版本号方案变更：此后版本号更新须经维护者确认，未确认时原地覆盖不再升号）。
+- 汇总「注意项」状态同步修复：OverviewPanel 的插件异常计数原只认 `installed`，漏掉 bundle-only 模式的 `bundle-internal`——17 个内嵌组件被误计为异常（「总体状态=需要关注」「运行时插件=17」），与顶部「插件已装 17/17」不一致；现已把 `bundle-internal` 计入正常态。
+- 吸收 1.3.5/1.3.6（未发布）的改动：宿主启动时自动修复 17 个内嵌组件的 profile 链接（Windows junction 免管理员）；客户端 bundle 现含该修复。
+
+## 1.3.5
+
+- **内嵌组件链接改为宿主启动时自动修复**（`healEmbeddedLinks`，随 bundle 启动钩子执行）：装完重启即生效，桌面端用户不再需要手动跑 `scripts/maintenance.mjs`；Windows 用 junction（免管理员），链接目标改绝对路径（junction 必需）。
+- 保留 `scripts/maintenance.mjs` 作为手动收尾（幂等）；1.3.4 的手动步骤在桌面端一直没被可靠执行，是「装完仍然全部激活失败」的直接原因。
+
 ## 1.3.4
 
 - Windows/桌面端安装修复：`scripts/maintenance.mjs` 在 win32 用 junction（免管理员权限，符号链接需提权）创建 17 个内嵌组件链接；支持 `DSH_PROFILE` 环境变量与 argv profile 参数（桌面端 profile 名为 `desktop`）。

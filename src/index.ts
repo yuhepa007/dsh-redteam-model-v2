@@ -17,7 +17,7 @@ import {
   effectiveConversationViewSettings,
   registerConversationViewSettings,
 } from './conversationViewSettings.ts'
-import { activeProfile, deployGlobalAgents, deployModes, dshHome, getStatus, healPresetPlanePlugins, installOne, profileWebDir, reconcileProfileBundles, repairMode, scanModes, scanPlugins, uninstallModes, uninstallOne } from './manager.ts'
+import { activeProfile, deployGlobalAgents, deployModes, dshHome, getStatus, healEmbeddedLinks, healPresetPlanePlugins, installOne, profileWebDir, reconcileProfileBundles, repairMode, scanModes, scanPlugins, uninstallModes, uninstallOne } from './manager.ts'
 import { detectEngineFlavor, isPackagedDesktopHost, normalizePresetComposition } from './manager.ts'
 import { ENGINE_PACKAGES, NORMALIZER_VERSION, rewriteCompositionText } from './normalize.ts'
 import { OperationQueue } from './operations.ts'
@@ -25,7 +25,7 @@ import { registerModelRpc } from './rpc.ts'
 import type { HostConnectionHandle } from './types.ts'
 
 export { OperationQueue }
-export { activeProfile, deployGlobalAgents, deployModes, dshHome, getStatus, healPresetPlanePlugins, installOne, profileWebDir, reconcileProfileBundles, repairMode, scanModes, scanPlugins, uninstallModes, uninstallOne }
+export { activeProfile, deployGlobalAgents, deployModes, dshHome, getStatus, healEmbeddedLinks, healPresetPlanePlugins, installOne, profileWebDir, reconcileProfileBundles, repairMode, scanModes, scanPlugins, uninstallModes, uninstallOne }
 export { detectEngineFlavor, isPackagedDesktopHost, normalizePresetComposition }
 export { ENGINE_PACKAGES, NORMALIZER_VERSION, rewriteCompositionText }
 export { registerModelRpc }
@@ -98,6 +98,15 @@ export function apply(ctx: HostContext): void {
     reconcileProfileBundles()
   } catch {
     /* getStatus reports the profile state to the settings page instead. */
+  }
+  // Bundle-only mode: make the 17 embedded sub-plugins resolvable under
+  // their package names in THIS profile (junctions on Windows, no manual
+  // post-install step). Never fatal: an unreadable profile must not keep
+  // the host from booting.
+  try {
+    healEmbeddedLinks()
+  } catch {
+    /* links heal on the next successful boot */
   }
 
   const queue = new OperationQueue(path.join(profileWebDir(), '.dsh-redteam-model-operations.json'))
